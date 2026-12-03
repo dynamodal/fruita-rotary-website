@@ -1,0 +1,33 @@
+---
+// Upcoming events from the club's Google Calendar, read at build time.
+import { getUpcomingEvents, formatEvent } from '../data/calendar.js';
+interface Props { limit?: number }
+const { limit = 12 } = Astro.props;
+const events = await getUpcomingEvents({ limit });
+const fullCalendar = 'https://calendar.google.com/calendar/embed?src=rotaryclub.fruita%40gmail.com&ctz=America%2FDenver';
+---
+{events === null && (
+  <p>The event list couldn't be loaded. <a href={fullCalendar}>See the club calendar →</a></p>
+)}
+{events !== null && events.length === 0 && (
+  <p>No events posted for the next few months yet. <a href={fullCalendar}>See the club calendar →</a></p>
+)}
+{events && events.length > 0 && (
+  <>
+    <ul class="events">
+      {events.map((e) => {
+        const f = formatEvent(e);
+        return (
+          <li>
+            <div class="ev-date" aria-hidden="true"><span>{f.month}</span><strong>{f.day}</strong></div>
+            <div>
+              <h3>{e.title}</h3>
+              <p>{`${f.weekday}, ${f.month} ${f.day} · ${f.time}`}{e.location && <><br /><span class="ev-loc">{e.location.split(',').slice(0, 2).join(',')}</span></>}</p>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+    <p class="ev-more"><a href={fullCalendar}>Full club calendar →</a> · Updated daily from the club's Google Calendar.</p>
+  </>
+)}

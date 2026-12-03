@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import EventList from '../components/EventList.astro';
 import { club } from '../data/club.js';
 ---
 <Base title="Meetings & events" description="When and where the Rotary Club of Fruita meets, plus upcoming events and service projects.">
@@ -27,7 +28,7 @@ import { club } from '../data/club.js';
         <h2>Upcoming events</h2>
         <p>Meetings, service projects and fundraisers, straight from the club calendar.</p>
       </div>
-      <iframe class="embed" src={club.calendarEmbed} height="520" title="Rotary Club of Fruita calendar" loading="lazy"></iframe>
+      <EventList limit={12} />
     </div>
   </section>
 

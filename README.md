@@ -8,14 +8,14 @@ Status: draft for the club to review (December 2026).
 - Club facts used on every page (meeting times, address, email, officers, news links): `src/data/club.js`.
 - Pages: `src/pages/` (one file per page: `index`, `what-we-do`, `meetings`, `about`, `join`).
 - Look and feel: `src/styles/global.css` and `src/layouts/Base.astro` (header, footer, draft banner).
-- Photos: put files in `public/photos/` and pass `src="/photos/name.jpg"` to the `<Photo>` slot that describes it.
+- Photos: `public/photos/` (copied from the club's Google Site in Dec 2026, resized to 1400px wide). To add one, drop a JPEG there and pass `src="/photos/name.jpg"` to a `<Photo>` slot.
 - Text still needed from the club is wrapped in `<Todo>…</Todo>` and shows yellow in the draft.
 
 ## Common edits
 
 - New officers each July: edit the `officers` list in `src/data/club.js`.
 - Meeting time or place change: edit `meetings` and `venue` in `src/data/club.js`.
-- Events: add them to the club Google Calendar (`rotaryclub.fruita@gmail.com`); the Meetings page shows that calendar.
+- Events: add them to the club Google Calendar (`rotaryclub.fruita@gmail.com`). The site reads the calendar's public feed each time it builds (every push, and nightly), so new events appear by the next morning. Code: `src/data/calendar.js`.
 - Interest form: once the Google Form exists, paste its link into `interestFormUrl` in `src/data/club.js`.
 
 ## Run it locally

@@ -144,3 +144,18 @@ blockquote footer { margin-top: .7rem; color: var(--muted); font-size: .95rem; }
   .hero::after { font-size: 10rem; bottom: -3rem; }
   .site-header { position: static; }
 }
+
+/* Real logo in the header */
+.brand-logo { height: 52px; width: auto; }
+@media (max-width: 860px) { .brand-logo { height: 44px; } }
+
+/* Upcoming events list */
+.events { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.events li { display: grid; grid-template-columns: 4.2rem 1fr; gap: 1rem; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: .8rem 1rem; }
+.events h3 { font-size: 1.05rem; margin: 0 0 .15rem; }
+.events p { margin: 0; color: var(--muted); font-size: .95rem; }
+.ev-date { text-align: center; background: var(--blue); color: #fff; border-radius: 10px; padding: .35rem 0; line-height: 1.1; }
+.ev-date span { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--gold); }
+.ev-date strong { font-size: 1.5rem; }
+.ev-loc { font-size: .88rem; }
+.ev-more { margin-top: 1rem; font-size: .95rem; color: var(--muted); }

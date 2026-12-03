@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Todo from '../components/Todo.astro';
 import Photo from '../components/Photo.astro';
+import EventList from '../components/EventList.astro';
 import { club } from '../data/club.js';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = (p: string) => `${base}${p}`;
@@ -18,7 +19,7 @@ const u = (p: string) => `${base}${p}`;
           <a class="btn btn-outline" href={u('/join')}>I'm interested</a>
         </div>
       </div>
-      <Photo alt="Club members together at a service project (the group photo from the current site)" />
+      <Photo src="/photos/members-highway-cleanup.jpg" alt="Fruita Rotary members in safety vests after cleaning up their stretch of Highway 340" />
     </div>
   </section>
 
@@ -34,6 +35,8 @@ const u = (p: string) => `${base}${p}`;
         ))}
         <div class="card"><span class="when">Where</span>{club.venue.name}<br /><a href={club.venue.mapLink}>{club.venue.street}</a></div>
       </div>
+      <h3 style="margin-top:2.5rem">Coming up</h3>
+      <EventList limit={4} />
     </div>
   </section>
 
@@ -76,7 +79,7 @@ const u = (p: string) => `${base}${p}`;
         <p>The Rotary Club of Fruita was chartered in 1936. <Todo>Two or three sentences of history: who founded it, a memorable early project, something the club built or started that people in Fruita still use.</Todo></p>
         <p><a href={u('/about')}>Read our history →</a></p>
       </div>
-      <Photo alt="Historic club photo or the 90th-anniversary logo" />
+      <Photo src="/photos/members-rotary-banner.jpg" alt="Club members gathered in front of the Fruita Rotary banner" />
     </div>
   </section>
 
