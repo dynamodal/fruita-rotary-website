@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import Todo from '../components/Todo.astro';
+import Photo from '../components/Photo.astro';
+import { news } from '../data/club.js';
+---
+<Base title="What we do" description="Scholarships, hands-on service, fundraising and local grants from the Rotary Club of Fruita.">
+  <div class="page-hero">
+    <div class="wrap">
+      <h1>What we do</h1>
+      <p>Friendship, service, and a lot of beer-garden shifts, all for Fruita.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <h2>Scholarships and young people</h2>
+        <p>Each spring we award scholarships to graduating seniors at Fruita Monument High School. <Todo>Number of scholarships, amounts, and total awarded since the program began.</Todo></p>
+        <p>Every semester we also recognize local students with our <strong>Students of the Semester</strong> award. <Todo>Which schools, how students are chosen.</Todo></p>
+        <p><Todo>Interact or other youth programs the club sponsors, if any.</Todo></p>
+      </div>
+      <Photo alt="Students of the Semester award presentation" />
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Hands-on service</h2>
+        <p>We roll up our sleeves several times a year.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <Photo alt="Members packing food at Food Bank of the Rockies" />
+          <h3 style="margin-top:1rem">Food Bank of the Rockies</h3>
+          <p>Boxing and preparing food to be delivered around the Grand Valley.</p>
+        </div>
+        <div class="card">
+          <Photo alt="Highway 340 cleanup crew in safety vests" />
+          <h3 style="margin-top:1rem">Adopt-a-Highway</h3>
+          <p>Collecting and bagging trash along our adopted section of Highway 340.</p>
+        </div>
+        <div class="card">
+          <Photo alt="Members at a community service day" />
+          <h3 style="margin-top:1rem"><Todo>Another regular project</Todo></h3>
+          <p><Todo>Short description.</Todo></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <Photo alt="Rotary beer garden at the Mike the Headless Chicken Festival" />
+      <div>
+        <h2>Fundraising that's fun</h2>
+        <p>Our best-known fundraisers are the beer gardens we run at the <strong>Mike the Headless Chicken Festival</strong> and the <strong>Lower Valley Professional Firefighters cornhole tournament</strong>. Every dollar goes back into scholarships and local grants.</p>
+        <p><Todo>Roughly how much these raise in a typical year.</Todo></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Groups we support</h2>
+        <p>Grants and donations from the club have gone to:</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><h3>Family Health West</h3><p>Equipment for Fruita's hospital.</p></div>
+        <div class="card"><h3>Colorado National Monument Association</h3><p><Todo>What the partnership involves.</Todo></p></div>
+        <div class="card"><h3><Todo>Other groups</Todo></h3><p><Todo>One line each.</Todo></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="narrow">
+      <h2>Fruita Rotary in the news</h2>
+      <ul class="news">
+        {news.map((n) => (
+          <li><a href={n.url}>{n.title}</a><span class="src">{n.source}{n.year ? `, ${n.year}` : ''}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

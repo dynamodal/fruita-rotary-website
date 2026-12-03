@@ -1,0 +1,82 @@
+---
+import '../styles/global.css';
+import { club } from '../data/club.js';
+
+interface Props { title?: string; description?: string }
+const { title, description = `The ${club.name}, Colorado: a service club since ${club.chartered}. Meetings 1st Tuesday 5:30 pm and 3rd Tuesday noon at the Fruita Civic Center. Visitors welcome.` } = Astro.props;
+
+// DRAFT=1 (set by the workflow for the review copy) shows a banner and asks search engines not to index.
+const isDraft = process.env.DRAFT === '1' || import.meta.env.DEV;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const u = (p: string) => `${base}${p}`;
+const here = Astro.url.pathname.replace(base, '').replace(/\/$/, '') || '/';
+
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/what-we-do', label: 'What we do' },
+  { href: '/meetings', label: 'Meetings & events' },
+  { href: '/about', label: 'About' },
+  { href: '/join', label: 'Join us' },
+];
+const pageTitle = title ? `${title} | ${club.name}` : `${club.name} | ${club.tagline}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {isDraft && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body>
+    {isDraft && (
+      <div class="draft-banner">
+        Draft for review. Not the club's live website yet. <mark class="todo">Highlighted text</mark> needs facts from the club.
+      </div>
+    )}
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href={u('/')}>
+          <span class="brand-mark" aria-hidden="true">90</span>
+          <span class="brand-text">
+            <strong>Rotary Club of Fruita</strong>
+            <small>Since {club.chartered}</small>
+          </span>
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            {nav.map((n) => (
+              <li><a href={u(n.href)} aria-current={here === n.href ? 'page' : undefined} class:list={{ cta: n.href === '/join' }}>{n.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <strong>{club.name}</strong>
+          <p>{club.mailingAddress}<br /><a href={`mailto:${club.email}`}>{club.email}</a></p>
+          {club.facebookUrl
+            ? <p><a href={club.facebookUrl}>Facebook</a></p>
+            : <p><mark class="todo">Facebook link, if the club has a Page</mark></p>}
+        </div>
+        <div>
+          <strong>We meet</strong>
+          <p>{club.meetings.map((m) => <>{m.when}<br /></>)}{club.venue.name}</p>
+        </div>
+        <div>
+          <strong>Visiting Rotarians are always welcome.</strong>
+          <p>Part of Rotary <a href={club.districtUrl}>{club.district}</a> and <a href="https://www.rotary.org/">Rotary International</a>.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

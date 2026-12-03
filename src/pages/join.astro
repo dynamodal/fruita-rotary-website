@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Todo from '../components/Todo.astro';
+import { club } from '../data/club.js';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="Join us" description="How to visit and join the Rotary Club of Fruita. Guests are always welcome.">
+  <div class="page-hero">
+    <div class="wrap">
+      <h1>Join us</h1>
+      <p>No sponsor needed, no pressure. Come to a meeting as our guest and see if it fits.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap grid-2">
+      <div>
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li><div><h3>Say hello</h3><p>Fill in the short form or email us. It takes a minute.</p></div></li>
+          <li><div><h3>Visit as our guest</h3><p>Come to a potluck or lunch meeting. We'll introduce you around.</p></div></li>
+          <li><div><h3>Join if it fits</h3><p>If you'd like to become a member, we'll help with the application.</p></div></li>
+        </ol>
+      </div>
+      <div class="card">
+        <h2>I'm interested</h2>
+        <p>Tell us a little about yourself and a club member will be in touch within a week.</p>
+        {club.interestFormUrl
+          ? <a class="btn btn-blue" href={club.interestFormUrl}>Open the interest form</a>
+          : <p><mark class="todo">The "I'm interested" Google Form goes here once the club creates it.</mark></p>}
+        <p style="margin-top:1rem">Or email <a href={`mailto:${club.email}`}>{club.email}</a>.</p>
+        <p>Or just show up: <a href={`${base}/meetings`}>see when we meet</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-head"><h2>What membership looks like</h2></div>
+      <div class="grid-3">
+        <div class="card"><h3>Time</h3><p>Two meetings a month, plus service projects and events when you can make them.</p></div>
+        <div class="card"><h3>Dues</h3><p><Todo>Annual dues amount and what they cover.</Todo></p></div>
+        <div class="card"><h3>What you get</h3><p>Friends across Fruita, a way to use your skills on real projects, and connections to 1.4 million Rotarians worldwide.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="narrow">
+      <h2>Already a Rotarian?</h2>
+      <p>Visiting Rotarians are always welcome at our meetings. If you're moving to the area or want to transfer membership, email us and we'll help.</p>
+    </div>
+  </section>
+</Base>

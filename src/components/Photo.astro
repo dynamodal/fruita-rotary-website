@@ -1,0 +1,12 @@
+---
+// Photo slot. Pass `src` once a real photo exists in /public/photos;
+// until then it shows a labelled placeholder describing the photo wanted.
+interface Props { src?: string; alt: string; tall?: boolean }
+const { src, alt, tall = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+{src
+  ? <img class:list={['photo', { tall }]} src={`${base}${src}`} alt={alt} loading="lazy" />
+  : <div class:list={['photo', 'photo-placeholder', { tall }]} role="img" aria-label={`Photo placeholder: ${alt}`}>
+      <span>Photo: {alt}</span>
+    </div>}

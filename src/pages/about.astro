@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import Todo from '../components/Todo.astro';
+import Photo from '../components/Photo.astro';
+import { officers } from '../data/club.js';
+---
+<Base title="About" description="History, values and leadership of the Rotary Club of Fruita, chartered in 1936.">
+  <div class="page-hero">
+    <div class="wrap">
+      <h1>About us</h1>
+      <p>Ninety years of neighbors helping neighbors.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <h2>Our story</h2>
+        <p>The Rotary Club of Fruita was chartered in 1936. <Todo>A short history: founders, early projects, how the club has changed, and what it's proudest of.</Todo></p>
+        <ol class="timeline">
+          <li><span class="yr">1936</span>Club chartered.</li>
+          <li><span class="yr"><Todo>Year</Todo></span><Todo>Milestone</Todo></li>
+          <li><span class="yr"><Todo>Year</Todo></span><Todo>Milestone</Todo></li>
+          <li><span class="yr">2026</span>90th anniversary year.</li>
+        </ol>
+      </div>
+      <Photo alt="Historic photo of early club members" tall />
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap split">
+      <div>
+        <h2>Who we are</h2>
+        <p>We celebrate our community's uniqueness and diversity. We encourage and support our youth. We care about our environment and public lands, and we're globally aware and support international causes.</p>
+        <p>In everything we do, we use the Rotary Four-Way Test as a guide.</p>
+      </div>
+      <ul class="four-way">
+        <li><span>1</span>Is it the truth?</li>
+        <li><span>2</span>Is it fair to all concerned?</li>
+        <li><span>3</span>Will it build goodwill and better friendships?</li>
+        <li><span>4</span>Will it be beneficial to all concerned?</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Club leadership</h2>
+        <p>Officers serve July through June.</p>
+      </div>
+      <ul class="people">
+        {officers.map((o) => (
+          <li><span class="role">{o.role}</span><span class="name">{o.name}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
