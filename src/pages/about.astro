@@ -1,14 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-import Todo from '../components/Todo.astro';
 import Photo from '../components/Photo.astro';
-import { officers } from '../data/club.js';
+import page from '../content/about.json';
+import { inline, paragraphs } from '../lib/text.js';
 ---
 <Base title="About" description="History, values and leadership of the Rotary Club of Fruita, chartered in 1936.">
   <div class="page-hero">
     <div class="wrap">
       <h1>About us</h1>
-      <p>Ninety years of neighbors helping neighbors.</p>
+      <p set:html={inline(page.intro)} />
     </div>
   </div>
 
@@ -16,15 +16,14 @@ import { officers } from '../data/club.js';
     <div class="wrap split">
       <div>
         <h2>Our story</h2>
-        <p>The Rotary Club of Fruita was chartered in 1936. <Todo>A short history: founders, early projects, how the club has changed, and what it's proudest of.</Todo></p>
+        <Fragment set:html={paragraphs(page.storyText)} />
         <ol class="timeline">
-          <li><span class="yr">1936</span>Club chartered.</li>
-          <li><span class="yr"><Todo>Year</Todo></span><Todo>Milestone</Todo></li>
-          <li><span class="yr"><Todo>Year</Todo></span><Todo>Milestone</Todo></li>
-          <li><span class="yr">2026</span>90th anniversary year.</li>
+          {page.timeline.map((t) => (
+            <li><span class="yr" set:html={inline(t.year)} /><Fragment set:html={inline(t.text)} /></li>
+          ))}
         </ol>
       </div>
-      <Photo src="/photos/members-rotary-banner.jpg" alt="Club members gathered in front of the Fruita Rotary banner" />
+      <Photo src={page.storyPhoto} alt={page.storyPhotoAlt} />
     </div>
   </section>
 
@@ -32,8 +31,7 @@ import { officers } from '../data/club.js';
     <div class="wrap split">
       <div>
         <h2>Who we are</h2>
-        <p>We celebrate our community's uniqueness and diversity. We encourage and support our youth. We care about our environment and public lands, and we're globally aware and support international causes.</p>
-        <p>In everything we do, we use the Rotary Four-Way Test as a guide.</p>
+        <Fragment set:html={paragraphs(page.whoWeAre)} />
       </div>
       <ul class="four-way">
         <li><span>1</span>Is it the truth?</li>
@@ -48,10 +46,10 @@ import { officers } from '../data/club.js';
     <div class="wrap">
       <div class="section-head">
         <h2>Club leadership</h2>
-        <p>Officers serve July through June.</p>
+        <p set:html={inline(page.officersNote)} />
       </div>
       <ul class="people">
-        {officers.map((o) => (
+        {page.officers.map((o) => (
           <li><span class="role">{o.role}</span><span class="name">{o.name}</span></li>
         ))}
       </ul>

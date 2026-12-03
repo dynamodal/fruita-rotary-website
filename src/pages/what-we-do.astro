@@ -1,14 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-import Todo from '../components/Todo.astro';
 import Photo from '../components/Photo.astro';
-import { news } from '../data/club.js';
+import page from '../content/what-we-do.json';
+import news from '../content/news.json';
+import { inline, paragraphs } from '../lib/text.js';
 ---
 <Base title="What we do" description="Scholarships, hands-on service, fundraising and local grants from the Rotary Club of Fruita.">
   <div class="page-hero">
     <div class="wrap">
       <h1>What we do</h1>
-      <p>Friendship, service, and a lot of beer-garden shifts, all for Fruita.</p>
+      <p set:html={inline(page.intro)} />
     </div>
   </div>
 
@@ -16,11 +17,9 @@ import { news } from '../data/club.js';
     <div class="wrap split">
       <div>
         <h2>Scholarships and young people</h2>
-        <p>Each spring we award scholarships to graduating seniors at Fruita Monument High School. <Todo>Number of scholarships, amounts, and total awarded since the program began.</Todo></p>
-        <p>Every semester we also recognize local students with our <strong>Students of the Semester</strong> award. <Todo>Which schools, how students are chosen.</Todo></p>
-        <p>We also work with the <strong>Fruita Interact Club</strong>, Rotary's service club for high-school students, who volunteer alongside us at the food bank. <Todo>Confirm details: which school, how the club supports it.</Todo></p>
+        <Fragment set:html={paragraphs(page.youthText)} />
       </div>
-      <Photo src="/photos/students-of-the-semester.jpg" alt="Students of the Semester honorees with club members" />
+      <Photo src={page.youthPhoto} alt={page.youthPhotoAlt} />
     </div>
   </section>
 
@@ -31,32 +30,23 @@ import { news } from '../data/club.js';
         <p>We roll up our sleeves several times a year.</p>
       </div>
       <div class="grid-3">
-        <div class="card">
-          <Photo src="/photos/food-bank-team.jpg" alt="Members in holiday sweaters with bags packed at Food Bank of the Rockies" />
-          <h3 style="margin-top:1rem">Food Bank of the Rockies</h3>
-          <p>Boxing and preparing food to be delivered around the Grand Valley.</p>
-        </div>
-        <div class="card">
-          <Photo src="/photos/members-highway-cleanup.jpg" alt="Highway 340 cleanup crew in safety vests" />
-          <h3 style="margin-top:1rem">Adopt-a-Highway</h3>
-          <p>Collecting and bagging trash along our adopted section of Highway 340.</p>
-        </div>
-        <div class="card">
-          <Photo src="/photos/fruita-rotary-tent.jpg" alt="The Fruita Rotary tent at a community event in the park" />
-          <h3 style="margin-top:1rem"><Todo>Another regular project</Todo></h3>
-          <p><Todo>Short description.</Todo></p>
-        </div>
+        {page.projects.map((p) => (
+          <div class="card">
+            <Photo src={p.photo} alt={p.photoAlt} />
+            <h3 style="margin-top:1rem" set:html={inline(p.title)} />
+            <p set:html={inline(p.text)} />
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
   <section>
     <div class="wrap split">
-      <Photo src="/photos/mike-the-headless-chicken-festival.jpg" alt="Mike the Headless Chicken mascot at the festival" />
+      <Photo src={page.fundraisingPhoto} alt={page.fundraisingPhotoAlt} />
       <div>
         <h2>Fundraising that's fun</h2>
-        <p>Our best-known fundraisers are the beer gardens we run at the <strong>Mike the Headless Chicken Festival</strong> and the <strong>Lower Valley Professional Firefighters cornhole tournament</strong>. Every dollar goes back into scholarships and local grants.</p>
-        <p><Todo>Roughly how much these raise in a typical year.</Todo></p>
+        <Fragment set:html={paragraphs(page.fundraisingText)} />
       </div>
     </div>
   </section>
@@ -68,20 +58,20 @@ import { news } from '../data/club.js';
         <p>Grants and donations from the club have gone to:</p>
       </div>
       <div class="grid-3">
-        <div class="card"><h3>Family Health West</h3><p>Equipment for Fruita's hospital.</p></div>
-        <div class="card"><h3>Lower Valley Fire Protection District Foundation</h3><p>A $1,600 donation in <Todo>year</Todo>.</p></div>
-        <div class="card"><h3>Colorado National Monument Association</h3><p><Todo>What the partnership involves.</Todo></p></div>
-        <div class="card"><h3><Todo>Other groups</Todo></h3><p><Todo>One line each.</Todo></p></div>
+        {page.groups.map((g) => (
+          <div class="card"><h3 set:html={inline(g.name)} /><p set:html={inline(g.text)} /></div>
+        ))}
       </div>
     </div>
   </section>
 
-  <section>
-    <div class="wrap grid-2">
-      <Photo src="/photos/lvfpd-foundation-check.jpg" alt="Presenting a $1,600 check from Fruita Rotary Club to the LVFPD Foundation" />
-      <Photo src="/photos/check-presentation.jpg" alt="Club members presenting a donation check in front of the Fruita Rotary banner" />
-    </div>
-  </section>
+  {page.givingPhotos?.length > 0 && (
+    <section>
+      <div class="wrap grid-2">
+        {page.givingPhotos.map((p) => <Photo src={p.photo} alt={p.photoAlt} />)}
+      </div>
+    </section>
+  )}
 
   <section class="alt">
     <div class="narrow">

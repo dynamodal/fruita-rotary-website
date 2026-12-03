@@ -1,15 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
-import Todo from '../components/Todo.astro';
 import Photo from '../components/Photo.astro';
 import { club } from '../data/club.js';
+import page from '../content/join.json';
+import { inline, paragraphs } from '../lib/text.js';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Base title="Join us" description="How to visit and join the Rotary Club of Fruita. Guests are always welcome.">
   <div class="page-hero">
     <div class="wrap">
       <h1>Join us</h1>
-      <p>No sponsor needed, no pressure. Come to a meeting as our guest and see if it fits.</p>
+      <p set:html={inline(page.intro)} />
     </div>
   </div>
 
@@ -39,9 +40,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div class="wrap">
       <div class="section-head"><h2>What membership looks like</h2></div>
       <div class="grid-3">
-        <div class="card"><h3>Time</h3><p>Two meetings a month, plus service projects and events when you can make them.</p></div>
-        <div class="card"><h3>Dues</h3><p><Todo>Annual dues amount and what they cover.</Todo></p></div>
-        <div class="card"><h3>What you get</h3><p>Friends across Fruita, a way to use your skills on real projects, and connections to 1.4 million Rotarians worldwide.</p></div>
+        <div class="card"><h3>Time</h3><p set:html={inline(page.time)} /></div>
+        <div class="card"><h3>Dues</h3><p set:html={inline(page.dues)} /></div>
+        <div class="card"><h3>What you get</h3><p set:html={inline(page.benefits)} /></div>
       </div>
     </div>
   </section>
@@ -56,7 +57,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <section class="alt">
     <div class="narrow">
       <h2>Already a Rotarian?</h2>
-      <p>Visiting Rotarians are always welcome at our meetings. If you're moving to the area or want to transfer membership, email us and we'll help.</p>
+      <Fragment set:html={paragraphs(page.visitingRotarians)} />
     </div>
   </section>
 </Base>

@@ -1,0 +1,152 @@
+# Pages CMS configuration: what club members can edit at https://app.pagescms.org
+# Each save commits to the repository; the site republishes about a minute later.
+#
+# Text tips shown to editors:
+#   **bold**                 makes text bold
+#   [[needs club input]]     shows as a yellow highlight (for drafts)
+#   a blank line             starts a new paragraph (in longer text boxes)
+
+media:
+  input: public/photos
+  output: /photos
+  categories: [image]
+  rename: safe
+
+content:
+  - name: settings
+    label: Club info and meetings
+    type: file
+    path: src/content/settings.json
+    fields:
+      - { name: email, label: Club email, type: string, required: true }
+      - { name: mailingAddress, label: Mailing address, type: string }
+      - { name: interestFormUrl, label: "\"I'm interested\" form link", type: string, description: Paste the Google Form link here. Leave empty to hide the button. }
+      - { name: facebookUrl, label: Facebook Page link, type: string }
+      - name: meetings
+        label: Regular meetings
+        type: object
+        list: true
+        fields:
+          - { name: when, label: When, type: string, description: "e.g. 1st Tuesday, 5:30 pm" }
+          - { name: what, label: Description, type: string }
+      - { name: venueName, label: Meeting place, type: string }
+      - { name: venueStreet, label: Street address, type: string, description: Also used for the map. }
+
+  - name: pages
+    label: Pages
+    type: group
+    items:
+      - name: home
+        label: Home
+        type: file
+        path: src/content/home.json
+        fields:
+          - { name: eyebrow, label: Small line above the headline, type: string }
+          - { name: headline, type: string }
+          - { name: intro, label: Intro, type: text }
+          - { name: heroPhoto, label: Main photo, type: image }
+          - { name: heroPhotoAlt, label: Main photo description, type: string, description: Describe the photo for people using screen readers. }
+          - name: highlights
+            label: What we do (four boxes)
+            type: object
+            list: { min: 1, max: 4 }
+            fields:
+              - { name: icon, label: Emoji, type: string }
+              - { name: title, type: string }
+              - { name: text, type: text }
+          - { name: historyText, label: 90 years text, type: text }
+          - { name: historyPhoto, label: 90 years photo, type: image }
+          - { name: historyPhotoAlt, label: 90 years photo description, type: string }
+          - { name: whyJoin, label: Why people join, type: text }
+          - name: quotes
+            label: Member quotes
+            type: object
+            list: true
+            fields:
+              - { name: quote, type: text }
+              - { name: name, type: string }
+              - { name: since, label: Member since, type: string }
+
+      - name: what-we-do
+        label: What we do
+        type: file
+        path: src/content/what-we-do.json
+        fields:
+          - { name: intro, type: text }
+          - { name: youthText, label: Scholarships and young people, type: text }
+          - { name: youthPhoto, label: Scholarships photo, type: image }
+          - { name: youthPhotoAlt, label: Scholarships photo description, type: string }
+          - name: projects
+            label: Service projects
+            type: object
+            list: true
+            fields:
+              - { name: title, type: string }
+              - { name: text, type: text }
+              - { name: photo, type: image }
+              - { name: photoAlt, label: Photo description, type: string }
+          - { name: fundraisingText, label: Fundraising, type: text }
+          - { name: fundraisingPhoto, label: Fundraising photo, type: image }
+          - { name: fundraisingPhotoAlt, label: Fundraising photo description, type: string }
+          - name: groups
+            label: Groups we support
+            type: object
+            list: true
+            fields:
+              - { name: name, type: string }
+              - { name: text, type: string }
+          - name: givingPhotos
+            label: Donation photos
+            type: object
+            list: true
+            fields:
+              - { name: photo, type: image }
+              - { name: photoAlt, label: Photo description, type: string }
+
+      - name: about
+        label: About
+        type: file
+        path: src/content/about.json
+        fields:
+          - { name: intro, type: string }
+          - { name: storyText, label: Our story, type: text }
+          - name: timeline
+            label: History timeline
+            type: object
+            list: true
+            fields:
+              - { name: year, type: string }
+              - { name: text, type: string }
+          - { name: storyPhoto, label: Story photo, type: image }
+          - { name: storyPhotoAlt, label: Story photo description, type: string }
+          - { name: whoWeAre, label: Who we are, type: text }
+          - { name: officersNote, label: Note above officers, type: string }
+          - name: officers
+            label: Officers
+            type: object
+            list: true
+            fields:
+              - { name: role, type: string }
+              - { name: name, type: string }
+
+      - name: join
+        label: Join us
+        type: file
+        path: src/content/join.json
+        fields:
+          - { name: intro, type: text }
+          - { name: time, label: Time commitment, type: text }
+          - { name: dues, type: text }
+          - { name: benefits, label: What you get, type: text }
+          - { name: visitingRotarians, label: Visiting Rotarians, type: text }
+
+  - name: news
+    label: In the news
+    type: file
+    path: src/content/news.json
+    list: true
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: source, label: Publication, type: string }
+      - { name: year, type: string }
+      - { name: url, label: Link, type: string, required: true }

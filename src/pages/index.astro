@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import Todo from '../components/Todo.astro';
 import Photo from '../components/Photo.astro';
 import EventList from '../components/EventList.astro';
 import { club } from '../data/club.js';
+import home from '../content/home.json';
+import { inline, paragraphs } from '../lib/text.js';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = (p: string) => `${base}${p}`;
 ---
@@ -11,15 +12,15 @@ const u = (p: string) => `${base}${p}`;
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">Celebrating 90 years of service</p>
-        <h1>Good people doing good things in Fruita since 1936</h1>
-        <p class="lead">We're a small, friendly club of neighbors who like getting things done for Fruita. Visitors are always welcome, and you don't need to know anyone to come.</p>
+        <p class="eyebrow" set:html={inline(home.eyebrow)} />
+        <h1 set:html={inline(home.headline)} />
+        <p class="lead" set:html={inline(home.intro)} />
         <div class="btn-row">
           <a class="btn btn-gold" href={u('/meetings')}>Visit a meeting</a>
           <a class="btn btn-outline" href={u('/join')}>I'm interested</a>
         </div>
       </div>
-      <Photo src="/photos/members-highway-cleanup.jpg" alt="Fruita Rotary members in safety vests after cleaning up their stretch of Highway 340" />
+      <Photo src={home.heroPhoto} alt={home.heroPhotoAlt} />
     </div>
   </section>
 
@@ -47,26 +48,13 @@ const u = (p: string) => `${base}${p}`;
         <p>Every dollar we raise goes back into the community.</p>
       </div>
       <div class="grid-4">
-        <div class="card">
-          <span class="icon" aria-hidden="true">🎓</span>
-          <h3>Scholarships</h3>
-          <p>Every year we award scholarships to Fruita Monument High School graduates, <Todo>X scholarships worth $Y in 2026</Todo>, and honor local students each semester with our Students of the Semester award.</p>
-        </div>
-        <div class="card">
-          <span class="icon" aria-hidden="true">🧤</span>
-          <h3>Hands-on service</h3>
-          <p>We pack food with Food Bank of the Rockies, keep our stretch of Highway 340 clean, and pitch in wherever Fruita needs a hand.</p>
-        </div>
-        <div class="card">
-          <span class="icon" aria-hidden="true">🍺</span>
-          <h3>Fun fundraising</h3>
-          <p>You've probably seen us pouring at the Mike the Headless Chicken Festival and the Lower Valley Professional Firefighters cornhole tournament.</p>
-        </div>
-        <div class="card">
-          <span class="icon" aria-hidden="true">🤝</span>
-          <h3>Local grants</h3>
-          <p>Over the years we've supported Family Health West and <Todo>other groups the club funds</Todo>.</p>
-        </div>
+        {home.highlights.map((h) => (
+          <div class="card">
+            <span class="icon" aria-hidden="true">{h.icon}</span>
+            <h3 set:html={inline(h.title)} />
+            <p set:html={inline(h.text)} />
+          </div>
+        ))}
       </div>
       <p style="margin-top:1.5rem"><a href={u('/what-we-do')}>See more of what we do →</a></p>
     </div>
@@ -76,10 +64,10 @@ const u = (p: string) => `${base}${p}`;
     <div class="wrap split">
       <div>
         <h2>90 years in Fruita</h2>
-        <p>The Rotary Club of Fruita was chartered in 1936. <Todo>Two or three sentences of history: who founded it, a memorable early project, something the club built or started that people in Fruita still use.</Todo></p>
+        <Fragment set:html={paragraphs(home.historyText)} />
         <p><a href={u('/about')}>Read our history →</a></p>
       </div>
-      <Photo src="/photos/members-rotary-banner.jpg" alt="Club members gathered in front of the Fruita Rotary banner" />
+      <Photo src={home.historyPhoto} alt={home.historyPhotoAlt} />
     </div>
   </section>
 
@@ -87,17 +75,15 @@ const u = (p: string) => `${base}${p}`;
     <div class="wrap">
       <div class="section-head">
         <h2>Why people join</h2>
-        <p>Members get to know people across Fruita, put their skills to work on real projects, and have a good time doing it.</p>
+        <Fragment set:html={paragraphs(home.whyJoin)} />
       </div>
       <div class="grid-2">
-        <blockquote>
-          <Todo>“Short quote from a member about why they joined or what they get out of it.”</Todo>
-          <footer>— <Todo>Name</Todo>, member since <Todo>year</Todo></footer>
-        </blockquote>
-        <blockquote>
-          <Todo>“Second quote, ideally from a newer or younger member.”</Todo>
-          <footer>— <Todo>Name</Todo>, member since <Todo>year</Todo></footer>
-        </blockquote>
+        {home.quotes.map((q) => (
+          <blockquote>
+            <Fragment set:html={inline(q.quote)} />
+            <footer>— <Fragment set:html={inline(q.name)} />{q.since && <>, member since <Fragment set:html={inline(q.since)} /></>}</footer>
+          </blockquote>
+        ))}
       </div>
     </div>
   </section>

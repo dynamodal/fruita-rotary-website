@@ -1,0 +1,24 @@
+{
+  "intro": "Friendship, service, and a lot of beer-garden shifts, all for Fruita.",
+  "youthText": "Each spring we award scholarships to graduating seniors at Fruita Monument High School. [[Number of scholarships, amounts, and total awarded since the program began.]]\n\nEvery semester we also recognize local students with our **Students of the Semester** award. [[Which schools, how students are chosen.]]\n\nWe also work with the **Fruita Interact Club**, Rotary's service club for high-school students, who volunteer alongside us at the food bank. [[Confirm details: which school, how the club supports it.]]",
+  "youthPhoto": "/photos/students-of-the-semester.jpg",
+  "youthPhotoAlt": "Students of the Semester honorees with club members",
+  "projects": [
+    { "title": "Food Bank of the Rockies", "text": "Boxing and preparing food to be delivered around the Grand Valley.", "photo": "/photos/food-bank-team.jpg", "photoAlt": "Members in holiday sweaters with bags packed at Food Bank of the Rockies" },
+    { "title": "Adopt-a-Highway", "text": "Collecting and bagging trash along our adopted section of Highway 340.", "photo": "/photos/members-highway-cleanup.jpg", "photoAlt": "Highway 340 cleanup crew in safety vests" },
+    { "title": "[[Another regular project]]", "text": "[[Short description.]]", "photo": "/photos/fruita-rotary-tent.jpg", "photoAlt": "The Fruita Rotary tent at a community event in the park" }
+  ],
+  "fundraisingText": "Our best-known fundraisers are the beer gardens we run at the **Mike the Headless Chicken Festival** and the **Lower Valley Professional Firefighters cornhole tournament**. Every dollar goes back into scholarships and local grants.\n\n[[Roughly how much these raise in a typical year.]]",
+  "fundraisingPhoto": "/photos/mike-the-headless-chicken-festival.jpg",
+  "fundraisingPhotoAlt": "Mike the Headless Chicken mascot at the festival",
+  "groups": [
+    { "name": "Family Health West", "text": "Equipment for Fruita's hospital." },
+    { "name": "Lower Valley Fire Protection District Foundation", "text": "A $1,600 donation in [[year]]." },
+    { "name": "Colorado National Monument Association", "text": "[[What the partnership involves.]]" },
+    { "name": "[[Other groups]]", "text": "[[One line each.]]" }
+  ],
+  "givingPhotos": [
+    { "photo": "/photos/lvfpd-foundation-check.jpg", "photoAlt": "Presenting a $1,600 check from Fruita Rotary Club to the LVFPD Foundation" },
+    { "photo": "/photos/check-presentation.jpg", "photoAlt": "Club members presenting a donation check in front of the Fruita Rotary banner" }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "email": "rotaryclub.fruita@gmail.com",
+  "mailingAddress": "P.O. Box 471, Fruita, CO 81521",
+  "interestFormUrl": "",
+  "facebookUrl": "",
+  "meetings": [
+    { "when": "1st Tuesday, 5:30 pm", "what": "Evening potluck. Bring a dish if you like, or just yourself." },
+    { "when": "3rd Tuesday, noon", "what": "Lunch meeting, lunch provided." }
+  ],
+  "venueName": "Rotary Room, 2nd floor, Fruita Civic Center",
+  "venueStreet": "325 E. Aspen Ave., Fruita, CO 81521"
+}

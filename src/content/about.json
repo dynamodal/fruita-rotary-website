@@ -1,0 +1,23 @@
+{
+  "intro": "Ninety years of neighbors helping neighbors.",
+  "storyText": "The Rotary Club of Fruita was chartered in 1936. [[A short history: founders, early projects, how the club has changed, and what it's proudest of.]]",
+  "timeline": [
+    { "year": "1936", "text": "Club chartered." },
+    { "year": "[[Year]]", "text": "[[Milestone]]" },
+    { "year": "[[Year]]", "text": "[[Milestone]]" },
+    { "year": "2026", "text": "90th anniversary year." }
+  ],
+  "storyPhoto": "/photos/members-rotary-banner.jpg",
+  "storyPhotoAlt": "Club members gathered in front of the Fruita Rotary banner",
+  "whoWeAre": "We celebrate our community's uniqueness and diversity. We encourage and support our youth. We care about our environment and public lands, and we're globally aware and support international causes.\n\nIn everything we do, we use the Rotary Four-Way Test as a guide.",
+  "officersNote": "Officers serve July through June.",
+  "officers": [
+    { "role": "President", "name": "Joni Ellis" },
+    { "role": "Vice President", "name": "Chris Endreson" },
+    { "role": "Secretary", "name": "Karen Leonhart" },
+    { "role": "Treasurer", "name": "Pat Wathen" },
+    { "role": "Immediate Past President", "name": "Chris Endreson" },
+    { "role": "Young Leaders Contact", "name": "Rena Kimball" },
+    { "role": "Beermeister", "name": "Lou Mudd" }
+  ]
+}
